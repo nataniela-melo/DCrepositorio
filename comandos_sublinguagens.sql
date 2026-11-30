@@ -56,7 +56,7 @@ REVOKE SELECT ON exemplo FROM usuario; -- Revoga a permissão de SELECT na tabel
 --4.1-Inicia uma transação, insere e confirma
 START TRANSACTION;
 INSERT INTO exemplo (id, nome, idade, local)
-VALUES (6, Ana, 23, LUANDA);
+VALUES (6, Ana, 23, 'Luanda');
 COMMIT;
 
 
@@ -68,27 +68,12 @@ ROLLBACK;  -- O nome volta a ser o original
 
 --4.3- SAVEPOINT Cria um ponto de restauro dentro de uma transação.
 START TRANSACTION;
-INSERT INTO pedidos (id, cliente_id, valor) VALUES (11, 1, 100.00);
+INSERT INTO exemplo (id, nome, idade, local) 
+VALUES (7, Maria, 25, 'Luanda');
 SAVEPOINT ponto_seguro;
 
 -- Se algo correr mal a partir daqui, pode voltar apenas ao ponto seguro
-INSERT INTO pedidos (id, cliente_id, valor) VALUES (12, 1, 999.99);
+INSERT INTO exemplo (id, nome, idade, local) 
+VALUES (8, Pedro, 30, 'Luanda');
 ROLLBACK TO ponto_seguro;  -- Desfaz apenas o segundo INSERT
 COMMIT;  -- Grava o primeiro INSERT
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
